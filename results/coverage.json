@@ -1,0 +1,283 @@
+{
+  "dentagree": "1.0.0",
+  "python": "3.13.18",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "quick": false,
+  "n_boot": 1000,
+  "n_sim": 400,
+  "monte_carlo_se_at_0.95": 0.010897247358851683,
+  "rows": [
+    {
+      "n_cases": 25,
+      "n_clusters": 9,
+      "n_observers": 2,
+      "prevalence": [
+        0.7,
+        0.3
+      ],
+      "tau": 0.0,
+      "scheme": "case",
+      "kappa_a_population": 0.6000000000000001,
+      "mean_estimate_a": 0.5840754994577864,
+      "mean_ci_width_a": 0.6865175152537872,
+      "coverage_a": 0.9275,
+      "reject_rate": 0.0775,
+      "n_sim_used": 400,
+      "n_sim_undefined": 0
+    },
+    {
+      "n_cases": 25,
+      "n_clusters": 9,
+      "n_observers": 2,
+      "prevalence": [
+        0.7,
+        0.3
+      ],
+      "tau": 0.0,
+      "scheme": "cluster",
+      "kappa_a_population": 0.6000000000000001,
+      "mean_estimate_a": 0.5930159342484362,
+      "mean_ci_width_a": 0.667635222155094,
+      "coverage_a": 0.8975,
+      "reject_rate": 0.0975,
+      "n_sim_used": 400,
+      "n_sim_undefined": 0
+    },
+    {
+      "n_cases": 25,
+      "n_clusters": 9,
+      "n_observers": 2,
+      "prevalence": [
+        0.7,
+        0.3
+      ],
+      "tau": 0.0,
+      "scheme": "two-stage",
+      "kappa_a_population": 0.6000000000000001,
+      "mean_estimate_a": 0.5781452715065146,
+      "mean_ci_width_a": 0.837855474766588,
+      "coverage_a": 0.96,
+      "reject_rate": 0.0175,
+      "n_sim_used": 400,
+      "n_sim_undefined": 0
+    },
+    {
+      "n_cases": 25,
+      "n_clusters": 9,
+      "n_observers": 2,
+      "prevalence": [
+        0.7,
+        0.3
+      ],
+      "tau": 0.2,
+      "scheme": "case",
+      "kappa_a_population": 0.6117236064629823,
+      "mean_estimate_a": 0.594566178445104,
+      "mean_ci_width_a": 0.6627252730753835,
+      "coverage_a": 0.89,
+      "reject_rate": 0.0725,
+      "n_sim_used": 400,
+      "n_sim_undefined": 0
+    },
+    {
+      "n_cases": 25,
+      "n_clusters": 9,
+      "n_observers": 2,
+      "prevalence": [
+        0.7,
+        0.3
+      ],
+      "tau": 0.2,
+      "scheme": "cluster",
+      "kappa_a_population": 0.6117236064629823,
+      "mean_estimate_a": 0.5950223738019514,
+      "mean_ci_width_a": 0.6855078617500356,
+      "coverage_a": 0.88,
+      "reject_rate": 0.12,
+      "n_sim_used": 400,
+      "n_sim_undefined": 0
+    },
+    {
+      "n_cases": 25,
+      "n_clusters": 9,
+      "n_observers": 2,
+      "prevalence": [
+        0.7,
+        0.3
+      ],
+      "tau": 0.2,
+      "scheme": "two-stage",
+      "kappa_a_population": 0.6117236064629823,
+      "mean_estimate_a": 0.5874931178737884,
+      "mean_ci_width_a": 0.8574627142587397,
+      "coverage_a": 0.9575,
+      "reject_rate": 0.0275,
+      "n_sim_used": 400,
+      "n_sim_undefined": 0
+    },
+    {
+      "n_cases": 100,
+      "n_clusters": 36,
+      "n_observers": 2,
+      "prevalence": [
+        0.7,
+        0.3
+      ],
+      "tau": 0.0,
+      "scheme": "case",
+      "kappa_a_population": 0.6000000000000001,
+      "mean_estimate_a": 0.5995193604220229,
+      "mean_ci_width_a": 0.34113067348096915,
+      "coverage_a": 0.9575,
+      "reject_rate": 0.035,
+      "n_sim_used": 400,
+      "n_sim_undefined": 0
+    },
+    {
+      "n_cases": 100,
+      "n_clusters": 36,
+      "n_observers": 2,
+      "prevalence": [
+        0.7,
+        0.3
+      ],
+      "tau": 0.0,
+      "scheme": "cluster",
+      "kappa_a_population": 0.6000000000000001,
+      "mean_estimate_a": 0.5978524223098185,
+      "mean_ci_width_a": 0.3412313814990473,
+      "coverage_a": 0.9325,
+      "reject_rate": 0.07,
+      "n_sim_used": 400,
+      "n_sim_undefined": 0
+    },
+    {
+      "n_cases": 100,
+      "n_clusters": 36,
+      "n_observers": 2,
+      "prevalence": [
+        0.7,
+        0.3
+      ],
+      "tau": 0.0,
+      "scheme": "two-stage",
+      "kappa_a_population": 0.6000000000000001,
+      "mean_estimate_a": 0.5979446874841852,
+      "mean_ci_width_a": 0.4378060573234148,
+      "coverage_a": 0.98,
+      "reject_rate": 0.0275,
+      "n_sim_used": 400,
+      "n_sim_undefined": 0
+    },
+    {
+      "n_cases": 100,
+      "n_clusters": 36,
+      "n_observers": 2,
+      "prevalence": [
+        0.7,
+        0.3
+      ],
+      "tau": 0.2,
+      "scheme": "case",
+      "kappa_a_population": 0.6117236064629823,
+      "mean_estimate_a": 0.6089181510291296,
+      "mean_ci_width_a": 0.3386146589904541,
+      "coverage_a": 0.93,
+      "reject_rate": 0.0475,
+      "n_sim_used": 400,
+      "n_sim_undefined": 0
+    },
+    {
+      "n_cases": 100,
+      "n_clusters": 36,
+      "n_observers": 2,
+      "prevalence": [
+        0.7,
+        0.3
+      ],
+      "tau": 0.2,
+      "scheme": "cluster",
+      "kappa_a_population": 0.6117236064629823,
+      "mean_estimate_a": 0.6078724336504504,
+      "mean_ci_width_a": 0.3582526507329456,
+      "coverage_a": 0.925,
+      "reject_rate": 0.065,
+      "n_sim_used": 400,
+      "n_sim_undefined": 0
+    },
+    {
+      "n_cases": 100,
+      "n_clusters": 36,
+      "n_observers": 2,
+      "prevalence": [
+        0.7,
+        0.3
+      ],
+      "tau": 0.2,
+      "scheme": "two-stage",
+      "kappa_a_population": 0.6117236064629823,
+      "mean_estimate_a": 0.6089402900130875,
+      "mean_ci_width_a": 0.4443617336014693,
+      "coverage_a": 0.9625,
+      "reject_rate": 0.02,
+      "n_sim_used": 400,
+      "n_sim_undefined": 0
+    },
+    {
+      "n_cases": 25,
+      "n_clusters": 9,
+      "n_observers": 4,
+      "prevalence": [
+        0.7,
+        0.3
+      ],
+      "tau": 0.1,
+      "scheme": "case",
+      "kappa_a_population": 0.7943661381527105,
+      "mean_estimate_a": 0.7951780062331383,
+      "mean_ci_width_a": 0.3786457103640222,
+      "coverage_a": 0.8775,
+      "reject_rate": 0.0725,
+      "n_sim_used": 400,
+      "n_sim_undefined": 0
+    },
+    {
+      "n_cases": 25,
+      "n_clusters": 9,
+      "n_observers": 4,
+      "prevalence": [
+        0.7,
+        0.3
+      ],
+      "tau": 0.1,
+      "scheme": "cluster",
+      "kappa_a_population": 0.7943661381527105,
+      "mean_estimate_a": 0.7841260147123634,
+      "mean_ci_width_a": 0.40472897605842184,
+      "coverage_a": 0.8825,
+      "reject_rate": 0.0975,
+      "n_sim_used": 400,
+      "n_sim_undefined": 0
+    },
+    {
+      "n_cases": 25,
+      "n_clusters": 9,
+      "n_observers": 4,
+      "prevalence": [
+        0.7,
+        0.3
+      ],
+      "tau": 0.1,
+      "scheme": "two-stage",
+      "kappa_a_population": 0.7943661381527105,
+      "mean_estimate_a": 0.7744047686907817,
+      "mean_ci_width_a": 0.5341167848377721,
+      "coverage_a": 0.9675,
+      "reject_rate": 0.0325,
+      "n_sim_used": 400,
+      "n_sim_undefined": 0
+    }
+  ],
+  "note": "reject_rate is the type I error of the paired condition test (both conditions have equal kappa)."
+}

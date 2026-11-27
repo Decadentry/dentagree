@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it. If you use it for a study like the one below, please also cite that paper."
+title: "dentagree: observer-agreement analysis for dental imaging studies"
+version: 1.0.0
+date-released: 2026-11-27
+license: MIT
+repository-code: "https://github.com/Decadentry/dentagree"
+authors:
+  - family-names: "Boustani Hezarani"
+    given-names: "Hossein"
+    orcid: "https://orcid.org/0009-0007-8481-0498"
+    affiliation: "Decadentry"
+keywords:
+  - inter-observer agreement
+  - reliability
+  - kappa
+  - Gwet AC1
+  - Krippendorff alpha
+  - cluster bootstrap
+  - CBCT
+  - dental radiology
+references:
+  - type: article
+    title: "Comparing reproducibility among observers for low-, standard-, and high-dose protocols of CBCT assessing anatomical landmarks and pathology related to third molars: An ex vivo study"
+    authors:
+      - family-names: "Rezai"
+        given-names: "Elias"
+      - family-names: "Matzen"
+        given-names: "Louise Hauge"
+      - family-names: "Kaaber"
+        given-names: "Laurits"
+      - family-names: "Schropp"
+        given-names: "Lars"
+    journal: "Oral Surgery, Oral Medicine, Oral Pathology and Oral Radiology"
+    year: 2026
+    doi: "10.1016/j.oooo.2026.08.014"

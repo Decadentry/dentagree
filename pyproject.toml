@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dentagree"
+version = "1.0.0"
+description = "Observer-agreement analysis for dental imaging studies: kappa family, Gwet AC1/AC2, Krippendorff alpha, ICC, Bland-Altman, cluster bootstrap, paired comparison of protocols, design simulation and GRRAS-structured reports. Research and education use only."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Hossein Boustani Hezarani"}]
+keywords = ["inter-observer agreement", "reliability", "kappa", "Gwet AC1", "Krippendorff alpha", "ICC", "CBCT", "dental radiology", "GRRAS"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+dependencies = ["numpy>=1.23", "pandas>=1.5", "scipy>=1.9"]
+
+[project.optional-dependencies]
+figures = ["matplotlib>=3.6"]
+dev = ["pytest>=7", "ruff>=0.4"]
+crosscheck = ["scikit-learn>=1.2", "statsmodels>=0.14", "pingouin>=0.5", "krippendorff>=0.6"]
+
+[project.scripts]
+dentagree = "dentagree.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Decadentry/dentagree"
+Source = "https://github.com/Decadentry/dentagree"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,111 @@
+{
+  "dentagree": "1.0.0",
+  "python": "3.13.18",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "quick": false,
+  "n_cases": 100,
+  "note": "Same 90% observed agreement, decreasing prevalence of 'yes'.",
+  "rows": [
+    {
+      "prevalence_yes": 0.5,
+      "table": [
+        [
+          45,
+          5
+        ],
+        [
+          5,
+          45
+        ]
+      ],
+      "agreement": 0.9,
+      "cohen_kappa": 0.8,
+      "gwet_ac1": 0.8,
+      "pabak": 0.8,
+      "krippendorff_alpha": 0.8009999999999999,
+      "prevalence_index": 0.0,
+      "bias_index": 0.0
+    },
+    {
+      "prevalence_yes": 0.3,
+      "table": [
+        [
+          65,
+          5
+        ],
+        [
+          5,
+          25
+        ]
+      ],
+      "agreement": 0.9,
+      "cohen_kappa": 0.7619047619047619,
+      "gwet_ac1": 0.8275862068965518,
+      "pabak": 0.8,
+      "krippendorff_alpha": 0.763095238095238,
+      "prevalence_index": -0.4,
+      "bias_index": 0.0
+    },
+    {
+      "prevalence_yes": 0.2,
+      "table": [
+        [
+          75,
+          5
+        ],
+        [
+          5,
+          15
+        ]
+      ],
+      "agreement": 0.9,
+      "cohen_kappa": 0.6874999999999999,
+      "gwet_ac1": 0.8529411764705884,
+      "pabak": 0.8,
+      "krippendorff_alpha": 0.6890624999999999,
+      "prevalence_index": -0.6,
+      "bias_index": 0.0
+    },
+    {
+      "prevalence_yes": 0.1,
+      "table": [
+        [
+          85,
+          5
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "agreement": 0.9,
+      "cohen_kappa": 0.44444444444444436,
+      "gwet_ac1": 0.8780487804878048,
+      "pabak": 0.8,
+      "krippendorff_alpha": 0.4472222222222222,
+      "prevalence_index": -0.8,
+      "bias_index": 0.0
+    },
+    {
+      "prevalence_yes": 0.05,
+      "table": [
+        [
+          90,
+          5
+        ],
+        [
+          5,
+          0
+        ]
+      ],
+      "agreement": 0.9,
+      "cohen_kappa": -0.05263157894736848,
+      "gwet_ac1": 0.8895027624309393,
+      "pabak": 0.8,
+      "krippendorff_alpha": -0.047368421052631726,
+      "prevalence_index": -0.9,
+      "bias_index": 0.0
+    }
+  ]
+}

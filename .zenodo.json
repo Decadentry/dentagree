@@ -1,0 +1,13 @@
+{
+  "title": "dentagree: observer-agreement analysis for dental imaging studies",
+  "description": "Open, tested Python package and CLI for inter- and intra-observer agreement in dental imaging studies with several observers, imaging protocols and devices: Cohen and weighted kappa, Fleiss kappa, Gwet AC1/AC2, Krippendorff alpha, PABAK, ICC and Bland-Altman; cluster and two-stage bootstrap intervals for teeth nested in skulls or patients; paired bootstrap comparison of agreement between protocols with Holm adjustment; design simulation for precision and power; GRRAS-structured reports. Coefficients cross-checked against scikit-learn, statsmodels, krippendorff, pingouin and irrCAC. Motivated by the study design of Rezai et al. (Oral Surg Oral Med Oral Pathol Oral Radiol 2026). Research and education use only; not a medical device.",
+  "upload_type": "software",
+  "creators": [
+    {"name": "Boustani Hezarani, Hossein", "orcid": "0009-0007-8481-0498", "affiliation": "Decadentry"}
+  ],
+  "keywords": ["inter-observer agreement", "reliability", "kappa", "Gwet AC1", "Krippendorff alpha", "intraclass correlation", "cluster bootstrap", "CBCT", "dental radiology", "GRRAS", "reproducibility"],
+  "license": "MIT",
+  "related_identifiers": [
+    {"identifier": "10.1016/j.oooo.2026.08.014", "relation": "references", "scheme": "doi", "resource_type": "publication-article"}
+  ]
+}

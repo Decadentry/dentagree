@@ -1,0 +1,174 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,booktabs,hyperref,xcolor,amsmath}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal}
+\setlength{\parskip}{3pt}
+\title{\textbf{dentagree}: observer-agreement analysis for dental imaging studies\\with clustered bootstrap intervals, paired protocol comparison\\and design simulation\\[4pt]\large Technical note, version 1.0.0}
+\author{Hossein Boustani Hezarani\\\small Decadentry \quad ORCID \href{https://orcid.org/0009-0007-8481-0498}{0009-0007-8481-0498}}
+\date{27 November 2026}
+\begin{document}\sloppy
+\maketitle
+\begin{abstract}
+\noindent Reliability studies in dental radiology rate the same teeth with several observers, imaging
+protocols and devices, often with teeth nested in skulls or patients, as in a recent ex vivo study of
+low-, standard- and high-dose cone-beam CT (CBCT) protocols for third molars~\cite{rezai2026}. We release
+\texttt{dentagree}, an open, tested Python package and command-line tool that computes Cohen, weighted and
+Fleiss kappa, Gwet AC1/AC2, Krippendorff alpha, PABAK, six intraclass correlation forms and Bland--Altman
+limits; gives bootstrap intervals that resample clusters and teeth; compares agreement between protocols with
+a paired bootstrap on the same teeth; simulates the precision and power of a planned design; and writes a
+report structured by GRRAS~\cite{kottner2011}. Coefficients agreed with five reference implementations to
+$\leq 1.3\times10^{-15}$ (or to the reference's rounding). In simulation, a two-stage bootstrap (the default) covered
+0.958--0.980 in five moderate settings where one-stage cluster and case bootstraps under-covered (down to
+0.880), at the cost of 22--28\% wider intervals; with high kappa and rare positives it under-covered too
+(0.52--0.72 at 10\% prevalence and 25 teeth). In a 25-tooth, 9-skull, 4-observer paired design, a true
+kappa drop from 0.8 to 0.6 was detected in 17.5\% of simulated studies. Research and education use only.
+\end{abstract}
+
+\section{Background}
+Chance-corrected agreement is usually summarised by Cohen's kappa~\cite{cohen1960} or its weighted
+form~\cite{cohen1968}, by Fleiss' multi-rater kappa~\cite{fleiss1971}, or by Krippendorff's
+alpha~\cite{hayes2007}, and is often labelled with the Landis--Koch benchmarks~\cite{landis1977}. Kappa
+depends on prevalence and rater bias, so high observed agreement can coexist with low
+kappa~\cite{feinstein1990,byrt1993}; Gwet's AC1/AC2 is less sensitive to this~\cite{gwet2008}. For
+continuous measures the intraclass correlation~\cite{shrout1979,mcgraw1996,koo2016} and Bland--Altman limits
+of agreement~\cite{bland1986,bland1999} are standard. Dental imaging studies add structure: in the study that
+motivated this tool, 25 impacted third molars from nine skulls were scanned with three dose protocols on
+three CBCT units and rated by several observers; the authors concluded that reproducibility was ``primarily
+influenced by the diagnostic parameter and the observer rather than by CBCT dose level or unit''~\cite{rezai2026}.
+Teeth within a skull are not independent, and protocol effects are judged on the same teeth, which calls for
+cluster-aware intervals~\cite{field2007} and a paired comparison. Their data and code are not public;
+\texttt{dentagree} does not re-analyse that study.
+
+\section{Methods}
+\textbf{Coefficients.} All categorical coefficients are computed from case-level sufficient statistics
+(pairwise contingency counts, or the $n\times q$ matrix of how many observers chose each category) with
+optional case weights, so a bootstrap resample is a weight vector and $B$ resamples are one matrix product.
+Fleiss kappa and AC1/AC2 follow Gwet's multi-rater forms with missing ratings and agreement weights
+(identity, linear, quadratic)~\cite{gwet2008}; Krippendorff alpha uses the coincidence matrix with nominal,
+ordinal or interval metrics~\cite{hayes2007}; PABAK is $(q\,p_o-1)/(q-1)$ and the prevalence and bias
+indices follow Byrt et al.~\cite{byrt1993}. ICCs (one-way, two-way absolute agreement, two-way consistency;
+single and average measures) use mean squares with F-based intervals~\cite{mcgraw1996}; Bland--Altman limits
+use the approximate standard error $s\sqrt{1/n+z^2/(2(n-1))}$~\cite{bland1999}.
+
+\textbf{Study analysis.} The input is one long table (case, cluster, observer, condition columns such as
+unit and protocol, session, parameter, rating). For each parameter and condition, \texttt{Study.inter}
+reports the mean, minimum and maximum pairwise kappa, Fleiss kappa, AC, alpha, percent agreement and PABAK
+on the first session; \texttt{Study.intra} reports session-to-session kappa per observer.
+\texttt{Study.compare} estimates the difference in a coefficient between two conditions using only observers
+and teeth present in both, applying the same resampling weights to both conditions; the two-sided p-value is
+$\min\{1,2\min[(1+\#\{d^*\le0\})/(B+1),(1+\#\{d^*\ge0\})/(B+1)]\}$, and contrasts are Holm-adjusted within
+each parameter~\cite{holm1979}. Bootstrap schemes are case, one-stage cluster (clusters with all their teeth)
+and two-stage (clusters, then teeth within each drawn cluster)~\cite{field2007}; intervals are percentile
+intervals. Observers are not resampled: intervals and tests refer to the observers in the study, not to a
+population of observers. Resamples in which a coefficient is undefined (all ratings in one category, so
+expected agreement is 1) are dropped before percentiles are taken; studies in which the point estimate is
+undefined are counted separately in the results files. Notation: $q$ categories, $p_o$ observed (weighted)
+agreement, AC = Gwet's agreement coefficient (AC1 unweighted, AC2 weighted).
+
+\textbf{Example.} \texttt{dentagree study ratings.csv --case tooth --cluster skull --condition unit,protocol
+--ordinal resorption:none,enamel,dentin,pulp --reference A/HD} writes \texttt{inter.csv},
+\texttt{intra.csv}, \texttt{compare.csv} and \texttt{report.md}; \texttt{dentagree plan --cases 25
+--clusters 9 --observers 4 --kappa-a 0.8 --kappa-b 0.6} runs the design simulation.
+
+\textbf{Simulation model.} Each tooth has a true category drawn from the prevalence; each observer reports
+it with probability $s_c=\mathrm{clip}(s+u_c,0,1)$, $u_c\sim N(0,\tau^2)$ shared within skull $c$, and
+otherwise a category drawn from the prevalence. Two conditions share the true category and $u_c$ but have
+different $s$. The population pairwise kappa is $E[s_c^2]$ ($=s^2$ when $\tau=0$), computed by numerical
+integration. \texttt{dentagree plan} and \texttt{experiments/run\_all.py} use this model.
+
+\textbf{Software and validation.} The package depends on NumPy, pandas and SciPy; 74 pytest tests cover
+coefficients (including hand-computed tables), weights, resampling, the study API, the report and CLI error
+paths; GitHub Actions runs them on Python 3.10--3.12. The cross-check compares 200 random data sets per
+check with scikit-learn, statsmodels, the \texttt{krippendorff} package, pingouin and irrCAC.
+\texttt{python experiments/run\_all.py} regenerates every number and figure here in about two minutes on two
+CPU cores (all seeds fixed; 1{,}000 resamples, 400 studies per coverage setting, 200 per design cell).
+
+\section{Results}
+\textbf{Cross-check.} Maximum absolute differences were $\leq 1.3\times10^{-15}$ for Cohen kappa (all
+weights), Fleiss kappa, Krippendorff alpha with 15\% missing ratings (all three metrics) and all six ICC
+forms (1{,}200 values); $\leq 5.0\times10^{-6}$ against irrCAC for AC1, AC2, Fleiss with missing data and
+weights, and nominal alpha (irrCAC rounds to five decimals); and $\leq 0.005$ for ICC interval bounds
+(pingouin rounds to two decimals).
+
+\textbf{Interval coverage} (Table~\ref{tab:cov}, Fig.~\ref{fig:cov}). The two-stage bootstrap covered
+0.958--0.980 in all five settings; the one-stage cluster bootstrap covered 0.880--0.933 and the case
+bootstrap 0.878--0.958. With no cluster effect and 25 teeth the case bootstrap still under-covered (0.928),
+pointing to small-sample behaviour of percentile intervals as well as clustering. The two-stage scheme is
+conservative: without a cluster effect its intervals were 22\% (25 teeth) and 28\% (100 teeth) wider than
+the case bootstrap's, and the paired test's false-positive rate was 0.018--0.033.
+
+\begin{table}[h]\centering\small
+\caption{Coverage of nominal 95\% intervals for mean pairwise Cohen kappa (binary item, prevalence 30\%; 400 simulated studies each; Monte Carlo SE $\approx$0.011).}\label{tab:cov}
+\begin{tabular}{lcccc}\toprule
+Setting (teeth/skulls, observers, $\tau$, kappa) & case & cluster & two-stage & two-stage width\\\midrule
+25/9, 2, 0, 0.60 & 0.928 & 0.898 & 0.960 & 0.84\\
+25/9, 2, 0.2, 0.61 & 0.890 & 0.880 & 0.958 & 0.86\\
+100/36, 2, 0, 0.60 & 0.958 & 0.933 & 0.980 & 0.44\\
+100/36, 2, 0.2, 0.61 & 0.930 & 0.925 & 0.963 & 0.44\\
+25/9, 4, 0.1, 0.79 & 0.878 & 0.883 & 0.968 & 0.53\\\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Design precision and power} (Fig.~\ref{fig:pow}). With $\tau=0.1$, kappa 0.8 in protocol A and the
+two-stage bootstrap, a 25-tooth, 9-skull, 4-observer design at 30\% prevalence had a mean interval width of
+0.53 and detected a drop to 0.6 in 17.5\% and to 0.4 in 57\% of simulated studies (false-positive rate
+2.5\%). With 100 teeth in 36 skulls the drop to 0.6 was detected in 53\% and to 0.5 in 91.5\%. At 10\%
+prevalence and 25 teeth, coverage fell to 0.52 (2 observers) and 0.72 (4 observers), the false-positive rate
+rose to 8.4\% and 7.1\%, and kappa was undefined in 5\% and 2\% of studies. Overall the two-stage interval
+under-covered in 6 of 12 design cells, all with few positives or two observers.
+
+\textbf{Kappa paradox.} With 90\% observed agreement on 100 cases, Cohen kappa was 0.80, 0.76, 0.69, 0.44
+and $-0.05$ at 50, 30, 20, 10 and 5\% prevalence, whereas AC1 was 0.80--0.89 and PABAK 0.80 throughout.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.36\linewidth]{../figures/kappa_paradox.png}\hfill
+\includegraphics[width=0.62\linewidth]{../figures/ci_coverage.png}
+\caption{Left: coefficients at fixed 90\% agreement. Right: interval coverage by bootstrap scheme (grey band: $\pm2$ Monte Carlo SE).}\label{fig:cov}
+\end{figure}
+\begin{figure}[h]\centering
+\includegraphics[width=0.78\linewidth]{../figures/design_power.png}
+\caption{Share of simulated paired studies whose 95\% interval for the difference in mean pairwise Cohen kappa excluded zero (binary item, two-stage bootstrap, $\tau=0.1$, 200 studies per point; Monte Carlo SE $\leq$0.035).}\label{fig:pow}
+\end{figure}
+
+\section{Discussion and limitations}
+For designs of the size used in ex vivo dose studies, kappa intervals are wide and only large protocol
+differences are likely to be detected; a non-significant difference is therefore weak evidence of equal
+reproducibility, and reporting the interval of the difference is more informative than comparing kappa
+tables. This statement concerns designs of that size under our model; it is not a judgement of the cited
+study, whose data we did not analyse. The two-stage default trades width for coverage and is not
+well-calibrated when positives are rare; better small-sample intervals (for example BCa or studentised
+cluster bootstraps) are future work. The simulation model gives observers no systematic bias and no observer
+effect that persists across protocols, so real paired designs may be more powerful. Coverage was studied
+for kappa with percentile intervals only. Established packages (irrCAC, pingouin, the \texttt{krippendorff}
+package) provide the coefficients and some analytic variances; \texttt{dentagree} reuses none of their code,
+matches their values, and adds the clustered resampling, paired protocol contrasts, design simulation and
+report for multi-protocol imaging studies. Holm adjustment is per
+parameter. Labels from Landis and Koch are conventions and are shown only for unweighted kappa.
+
+\section*{Availability}
+Code (MIT): \url{https://github.com/Decadentry/dentagree}. Software DOI: see the repository badge and
+\texttt{CITATION.cff}. The tool is for research and education only and is not a medical device. All data are
+synthetic. The source study's authors were not involved and have not endorsed the tool.
+
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{rezai2026} Rezai E, Matzen LH, Kaaber L, Schropp L. Comparing reproducibility among observers for low-, standard-, and high-dose protocols of CBCT assessing anatomical landmarks and pathology related to third molars: an ex vivo study. \emph{Oral Surg Oral Med Oral Pathol Oral Radiol}. 2026. doi:\href{https://doi.org/10.1016/j.oooo.2026.08.014}{10.1016/j.oooo.2026.08.014}
+\bibitem{kottner2011} Kottner J, Audig\'e L, Brorson S, et al. Guidelines for Reporting Reliability and Agreement Studies (GRRAS) were proposed. \emph{J Clin Epidemiol}. 2011;64:96--106. doi:\href{https://doi.org/10.1016/j.jclinepi.2010.03.002}{10.1016/j.jclinepi.2010.03.002}
+\bibitem{cohen1960} Cohen J. A coefficient of agreement for nominal scales. \emph{Educ Psychol Meas}. 1960;20:37--46. doi:\href{https://doi.org/10.1177/001316446002000104}{10.1177/001316446002000104}
+\bibitem{cohen1968} Cohen J. Weighted kappa: nominal scale agreement provision for scaled disagreement or partial credit. \emph{Psychol Bull}. 1968;70:213--220. doi:\href{https://doi.org/10.1037/h0026256}{10.1037/h0026256}
+\bibitem{fleiss1971} Fleiss JL. Measuring nominal scale agreement among many raters. \emph{Psychol Bull}. 1971;76:378--382. doi:\href{https://doi.org/10.1037/h0031619}{10.1037/h0031619}
+\bibitem{hayes2007} Hayes AF, Krippendorff K. Answering the call for a standard reliability measure for coding data. \emph{Commun Methods Meas}. 2007;1:77--89. doi:\href{https://doi.org/10.1080/19312450709336664}{10.1080/19312450709336664}
+\bibitem{landis1977} Landis JR, Koch GG. The measurement of observer agreement for categorical data. \emph{Biometrics}. 1977;33:159--174. doi:\href{https://doi.org/10.2307/2529310}{10.2307/2529310}
+\bibitem{feinstein1990} Feinstein AR, Cicchetti DV. High agreement but low kappa: I. The problems of two paradoxes. \emph{J Clin Epidemiol}. 1990;43:543--549. doi:\href{https://doi.org/10.1016/0895-4356(90)90158-L}{10.1016/0895-4356(90)90158-L}
+\bibitem{byrt1993} Byrt T, Bishop J, Carlin JB. Bias, prevalence and kappa. \emph{J Clin Epidemiol}. 1993;46:423--429. doi:\href{https://doi.org/10.1016/0895-4356(93)90018-V}{10.1016/0895-4356(93)90018-V}
+\bibitem{gwet2008} Gwet KL. Computing inter-rater reliability and its variance in the presence of high agreement. \emph{Br J Math Stat Psychol}. 2008;61:29--48. doi:\href{https://doi.org/10.1348/000711006X126600}{10.1348/000711006X126600}
+\bibitem{shrout1979} Shrout PE, Fleiss JL. Intraclass correlations: uses in assessing rater reliability. \emph{Psychol Bull}. 1979;86:420--428. doi:\href{https://doi.org/10.1037/0033-2909.86.2.420}{10.1037/0033-2909.86.2.420}
+\bibitem{mcgraw1996} McGraw KO, Wong SP. Forming inferences about some intraclass correlation coefficients. \emph{Psychol Methods}. 1996;1:30--46. doi:\href{https://doi.org/10.1037/1082-989X.1.1.30}{10.1037/1082-989X.1.1.30}
+\bibitem{koo2016} Koo TK, Li MY. A guideline of selecting and reporting intraclass correlation coefficients for reliability research. \emph{J Chiropr Med}. 2016;15:155--163. doi:\href{https://doi.org/10.1016/j.jcm.2016.02.012}{10.1016/j.jcm.2016.02.012}
+\bibitem{bland1986} Bland JM, Altman DG. Statistical methods for assessing agreement between two methods of clinical measurement. \emph{Lancet}. 1986;327:307--310. doi:\href{https://doi.org/10.1016/S0140-6736(86)90837-8}{10.1016/S0140-6736(86)90837-8}
+\bibitem{bland1999} Bland JM, Altman DG. Measuring agreement in method comparison studies. \emph{Stat Methods Med Res}. 1999;8:135--160. doi:\href{https://doi.org/10.1177/096228029900800204}{10.1177/096228029900800204}
+\bibitem{field2007} Field CA, Welsh AH. Bootstrapping clustered data. \emph{J R Stat Soc Series B}. 2007;69:369--390. doi:\href{https://doi.org/10.1111/j.1467-9868.2007.00593.x}{10.1111/j.1467-9868.2007.00593.x}
+\bibitem{holm1979} Holm S. A simple sequentially rejective multiple test procedure. \emph{Scand J Stat}. 1979;6:65--70.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,85 @@
+{
+  "dentagree": "1.0.0",
+  "python": "3.13.18",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "quick": false,
+  "n_datasets_per_check": 200,
+  "checks": {
+    "cohen_kappa_unweighted": {
+      "reference": "scikit-learn cohen_kappa_score",
+      "n_compared": 200,
+      "max_abs_diff": 2.220446049250313e-16
+    },
+    "cohen_kappa_linear": {
+      "reference": "scikit-learn cohen_kappa_score",
+      "n_compared": 200,
+      "max_abs_diff": 6.661338147750939e-16
+    },
+    "cohen_kappa_quadratic": {
+      "reference": "scikit-learn cohen_kappa_score",
+      "n_compared": 200,
+      "max_abs_diff": 1.0824674490095276e-15
+    },
+    "fleiss_kappa_complete": {
+      "reference": "statsmodels fleiss_kappa",
+      "n_compared": 200,
+      "max_abs_diff": 5.828670879282072e-16
+    },
+    "krippendorff_alpha_nominal_with_missing": {
+      "reference": "krippendorff package",
+      "n_compared": 200,
+      "max_abs_diff": 2.220446049250313e-16
+    },
+    "krippendorff_alpha_ordinal_with_missing": {
+      "reference": "krippendorff package",
+      "n_compared": 200,
+      "max_abs_diff": 2.220446049250313e-16
+    },
+    "krippendorff_alpha_interval_with_missing": {
+      "reference": "krippendorff package",
+      "n_compared": 200,
+      "max_abs_diff": 3.3306690738754696e-16
+    },
+    "icc_all_six_forms": {
+      "reference": "pingouin intraclass_corr",
+      "n_compared": 1200,
+      "max_abs_diff": 1.2212453270876722e-15
+    },
+    "icc_ci_bounds (pingouin rounds to 2 dp)": {
+      "reference": "pingouin intraclass_corr",
+      "n_compared": 2400,
+      "max_abs_diff": 0.0049963474305689815
+    },
+    "gwet_ac1 (irrCAC rounds to 5 dp)": {
+      "reference": "irrCAC 0.4 (Gwet's package, Python port)",
+      "n_compared": 200,
+      "max_abs_diff": 4.996084573050119e-06
+    },
+    "gwet_ac2_linear (irrCAC rounds to 5 dp)": {
+      "reference": "irrCAC 0.4 (Gwet's package, Python port)",
+      "n_compared": 200,
+      "max_abs_diff": 4.994518539719328e-06
+    },
+    "gwet_ac2_quadratic (irrCAC rounds to 5 dp)": {
+      "reference": "irrCAC 0.4 (Gwet's package, Python port)",
+      "n_compared": 200,
+      "max_abs_diff": 4.983143998632533e-06
+    },
+    "fleiss_with_missing (irrCAC rounds to 5 dp)": {
+      "reference": "irrCAC 0.4 (Gwet's package, Python port)",
+      "n_compared": 200,
+      "max_abs_diff": 4.998695245506113e-06
+    },
+    "fleiss_weighted_quadratic (irrCAC rounds to 5 dp)": {
+      "reference": "irrCAC 0.4 (Gwet's package, Python port)",
+      "n_compared": 200,
+      "max_abs_diff": 4.993116338392056e-06
+    },
+    "krippendorff_nominal (irrCAC rounds to 5 dp)": {
+      "reference": "irrCAC 0.4 (Gwet's package, Python port)",
+      "n_compared": 200,
+      "max_abs_diff": 4.956461163302395e-06
+    }
+  }
+}

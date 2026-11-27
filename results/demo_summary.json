@@ -1,0 +1,16 @@
+{
+  "dentagree": "1.0.0",
+  "python": "3.13.18",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "quick": false,
+  "data": "SYNTHETIC (dentagree.synthetic.demo_study_data seed 2026; no true protocol effect)",
+  "n_rows": 4050,
+  "kappa_range": [
+    0.5310994013607113,
+    0.959016393442623
+  ],
+  "comparisons": 24,
+  "comparisons_p_holm_below_0.05": 0,
+  "comparisons_p_raw_below_0.05": 1
+}
