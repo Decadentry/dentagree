@@ -4,6 +4,14 @@ title: "dentagree: observer-agreement analysis for dental imaging studies"
 version: 1.0.0
 date-released: 2026-11-27
 license: MIT
+doi: "10.5281/zenodo.24601789"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24601789"
+    description: "Concept DOI (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.24601790"
+    description: "Version 1.0.0"
 repository-code: "https://github.com/Decadentry/dentagree"
 authors:
   - family-names: "Boustani Hezarani"

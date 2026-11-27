@@ -1,7 +1,7 @@
 # dentagree
 
 [![tests](https://github.com/Decadentry/dentagree/actions/workflows/tests.yml/badge.svg)](https://github.com/Decadentry/dentagree/actions/workflows/tests.yml)
-[![DOI](https://img.shields.io/badge/DOI-pending-lightgrey.svg)](#how-to-cite)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24601789.svg)](https://doi.org/10.5281/zenodo.24601789)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue.svg)](pyproject.toml)
 
@@ -160,8 +160,14 @@ agreement statistics. Not for clinical decisions about individual patients.
 
 ## How to cite
 
-Please cite the software (see [CITATION.cff](CITATION.cff); DOI badge above) and, for the methods and
-simulations, the technical note (`docs/technical_note.pdf`, also attached to the release). If your study design follows Rezai et al. (2026), please cite that paper.
+Please cite the software and, for the methods and simulations, the technical note
+(`docs/technical_note.pdf`, also attached to the release):
+
+> Boustani Hezarani H. dentagree: observer-agreement analysis for dental imaging studies (version 1.0.0)
+> [software]. Decadentry; 2026. doi:[10.5281/zenodo.24601790](https://doi.org/10.5281/zenodo.24601790)
+> (all versions: [10.5281/zenodo.24601789](https://doi.org/10.5281/zenodo.24601789)).
+
+See also [CITATION.cff](CITATION.cff). If your study design follows Rezai et al. (2026), please cite that paper.
 
 ## Acknowledgement
 
