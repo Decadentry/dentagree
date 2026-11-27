@@ -167,6 +167,9 @@ Please cite the software and, for the methods and simulations, the technical not
 > [software]. Decadentry; 2026. doi:[10.5281/zenodo.24601790](https://doi.org/10.5281/zenodo.24601790)
 > (all versions: [10.5281/zenodo.24601789](https://doi.org/10.5281/zenodo.24601789)).
 
+> Boustani Hezarani H. dentagree: technical note, version 1.0.0. Zenodo; 2026.
+> doi:[10.5281/zenodo.24601827](https://doi.org/10.5281/zenodo.24601827)
+
 See also [CITATION.cff](CITATION.cff). If your study design follows Rezai et al. (2026), please cite that paper.
 
 ## Acknowledgement
